@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.firebase/
+.firebaserc
+*.tsbuildinfo
+.env*
+/ios
+/android
+public/bg/

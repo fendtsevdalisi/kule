@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Kule</title>
+
+    <!-- Ana ekrana eklenince uygulama gibi tam ekran açılsın (iPhone + Android) -->
+    <link rel="manifest" href="/manifest-v4.json" />
+    <meta name="theme-color" content="#1A3B30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Kule" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-v4.png" />
+    <link rel="icon" type="image/png" href="/favicon-v4.png" />
+
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #1A3B30;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+        overscroll-behavior: none;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* Tüm yazılar aynı yazı tipiyle */
+      #root, #root * { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+      /* Yazı alanında seçim/yazma çalışsın */
+      input {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>Bu uygulama için JavaScript açık olmalı.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
+
+
+
+
+

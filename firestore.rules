@@ -1,0 +1,20 @@
+rules_version = '2';
+// Kule için Firestore kuralları.
+// Giriş yok: her kullanıcının tahmin edilemeyen bir hesap kodu (tk-xxxxxxxxxxxx) vardır ve bu kod anahtar gibidir.
+// Kodu bilen kendi kaydını okur/yazar; kök koleksiyon LİSTELENEMEZ (yalnız 'get'), böylece başkalarının kodları bulunamaz.
+// İstemci hiçbir şeyi silemez. Daha sıkı bir kurulum için Firebase Authentication ekleyip kuralı request.auth.uid ile bağlayın.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /takvim/{userId} {
+      allow get, create, update: if true;
+      match /days/{day} {
+        allow read, create, update: if true;
+      }
+      // Özetler yalnız sunucu (admin SDK) tarafından yazılır; uygulama sadece 'done' alanını değiştirebilir.
+      match /onemli/{id} {
+        allow read: if true;
+        allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']);
+      }
+    }
+  }
+}

@@ -11,12 +11,10 @@ export function Backdrop({ pale = false }: { pale?: boolean }) {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <View style={[StyleSheet.absoluteFill, blurStyle]}>
-        {BG_IMAGE && web ? (
+        {TEMA.id === 'aksam' ? <Room /> : <Mountains />}
+        {BG_IMAGE && web && (
           <View style={[StyleSheet.absoluteFill, { backgroundImage: `url("${BG_IMAGE}")`, backgroundSize: 'cover', backgroundPosition: 'center' } as object]} />
-        ) : TEMA.id === 'aksam' ? (
-          <Room />
-        ) : (
-          <Mountains />
+
         )}
       </View>
       <View style={[StyleSheet.absoluteFill, { backgroundColor: pale ? OVERLAY_PALE : OVERLAY }]} />

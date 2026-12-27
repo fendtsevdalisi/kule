@@ -22,7 +22,6 @@ const toMin = (hhmm: string) => {
   return h * 60 + m;
 };
 const endMin = (b: PlanBlock) => (toMin(b.e) <= toMin(b.s) ? 1440 : toMin(b.e));
-const greeting = (h: number) => (h < 5 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 18 ? 'İyi günler' : 'İyi akşamlar');
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
 // Uzun aralıkta mini grafik okunaklı kalsın: en fazla 30 çubuk
 const bucket = (v: number[], n = 30) => {
@@ -140,17 +139,10 @@ export function OverviewScreen({ wide = false, onOpenDay, onOpenTickets, onOpenF
           <IconSun size={13} color={colors.accent2} />
           <Text style={s.datePillText}>{dt.getDate()} {MONTHS[dt.getMonth()]} · {DAYS[dt.getDay()]}</Text>
         </View>
-        <Text style={[s.h1, onBg]}>{greeting(now.getHours())}</Text>
-        <Text style={[s.sub, onBgSoft]}>{left ? `Bugün planda ${left} blok kaldı` : 'Bugünün planı tamam'}{pending ? ` · ${pending} bekleyen mesaj` : ''}</Text>
+        <Text style={[s.h1, onBg]}>Bugün</Text>
+        <Text style={[s.sub, onBgSoft]}>{!blocks.length ? 'Bugün için plan yok' : left ? `Bugün planda ${left} blok kaldı` : 'Bugünün planı tamam'}{pending ? ` · ${pending} bekleyen mesaj` : ''}</Text>
       </View>
       <View style={[s.headRight, !wide && { width: '100%' }]}>
-        <View style={s.seg}>
-          {RANGES.map((r) => (
-            <Pressable key={r} onPress={() => setRange(r)} style={[s.segBtn, range === r && s.segOn]}>
-              <Text style={[s.segText, range === r && { color: '#fff' }]}>{r} gün</Text>
-            </Pressable>
-          ))}
-        </View>
         <Pressable onPress={() => (ders?.on ? onOpenDay() : startDers())} style={({ hovered }: any) => [s.cta, !wide && { flexGrow: 1, justifyContent: 'center' }, webHover, hovered && { transform: [{ translateY: -1 }] }]}>
           {ders?.on ? <IconClock size={15} color="#fff" /> : <IconPlay size={13} color="#fff" />}
           <Text style={s.ctaText}>{ders?.on ? `Çalışılıyor · ${fmtMinutes(dersMin)}` : 'Çalışmaya başla'}</Text>
@@ -210,7 +202,7 @@ export function OverviewScreen({ wide = false, onOpenDay, onOpenTickets, onOpenF
         <View style={s.cardHead}>
           <View style={{ flex: 1 }}>
             <Text style={s.cardTitle}>Bugünün planı</Text>
-            <Text style={s.sub}>{blocks.length ? `${blocks.length} blok` : 'Bu gün için plan yok'}</Text>
+            <Text style={s.sub}>{blocks.length ? `${blocks.length} blok` : 'Bugün için plan yok'}</Text>
           </View>
           <Pressable onPress={onOpenDay} style={s.linkBtn}><Text style={s.linkText}>Ayrıntı</Text><IconArrow size={12} color={colors.accent2} /></Pressable>
         </View>
@@ -276,28 +268,26 @@ export function OverviewScreen({ wide = false, onOpenDay, onOpenTickets, onOpenF
   const { width } = useWindowDimensions();
   const cw = width - 248 - 42 - 56; // yan menü, boşluklar ve iç kenar payı düşülür
   const g4 = grid(cw >= 1040 ? 'repeat(4, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))');
-  const g21 = grid(cw >= 900 ? 'minmax(0, 2fr) minmax(300px, 1fr)' : 'minmax(0, 1fr)');
-  const g3 = grid(cw >= 1040 ? 'repeat(3, minmax(0, 1fr))' : cw >= 640 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)');
+  const pair = wide && web && cw >= 670 ? grid('repeat(2, minmax(0, 1fr))') : { gap: 14 };
   return (
     <ScrollView contentContainerStyle={wide ? s.pageWide : s.page}>
       {header}
+      <View style={pair}>{planCard}{taskCard}</View>
+      {brief}
       <BiletKart onOpen={onOpenTickets} />
       <FinansKartMini onOpen={onOpenFinans} />
+      <View style={[s.headRight, { justifyContent: 'space-between', marginTop: 10 }]}>
+        <Text style={[s.cardTitle, onBg]}>Çalışma ve ekran süresi</Text>
+        <View style={s.seg}>
+          {RANGES.map((r) => (
+            <Pressable key={r} onPress={() => setRange(r)} style={[s.segBtn, range === r && s.segOn]}>
+              <Text style={[s.segText, range === r && { color: '#fff' }]}>{r} gün</Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
       <View style={wide && web ? g4 : s.kpiPhone}>{kpis.map((k) => (wide ? k : <View key={k.key} style={{ flexBasis: '47%', flexGrow: 1 }}>{k}</View>))}</View>
-      {wide && web ? (
-        <>
-          <View style={g21}>{chart}{brief}</View>
-          <View style={g3}>{planCard}{goal}{taskCard}</View>
-        </>
-      ) : (
-        <>
-          {brief}
-          {planCard}
-          {goal}
-          {chart}
-          {taskCard}
-        </>
-      )}
+      <View style={pair}>{chart}{goal}</View>
     </ScrollView>
   );
 }
@@ -331,10 +321,10 @@ const s = StyleSheet.create({
   delta: { fontSize: 11, fontWeight: '800', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 7, overflow: 'hidden' },
   deltaGood: { color: '#1F7A55', backgroundColor: 'rgba(31,160,100,0.14)' },
   deltaBad: { color: '#B5413A', backgroundColor: 'rgba(214,72,60,0.12)' },
-  kpiVal: { fontSize: 28, fontWeight: '800', color: colors.text, letterSpacing: -0.6 },
-  kpiSub: { fontSize: 11.5, fontWeight: '500', color: colors.textSoft, marginBottom: 10 },
+  kpiVal: { fontSize: 24, fontWeight: '800', color: colors.text, letterSpacing: -0.6 },
+  kpiSub: { fontSize: 12.5, fontWeight: '500', color: colors.textSoft, marginBottom: 10 },
 
-  card: { backgroundColor: colors.card, borderRadius: 22, padding: 18, gap: 10 },
+  card: { backgroundColor: colors.card, borderRadius: 16, padding: 18, gap: 12 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   cardTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
   badge: { borderRadius: 9, paddingHorizontal: 8, paddingVertical: 3 },

@@ -24,7 +24,7 @@ import { IconBook, IconChart, IconGear, IconHome, IconList, IconMail, IconPlus, 
 type Tab = 'tickets' | 'finans' | 'overview' | 'day' | 'program' | 'messages' | 'charts' | 'tasks' | 'settings';
 type Item = { id: Tab; label: string; Icon: typeof IconHome };
 const SECTIONS: { title: string; items: Item[] }[] = [
-  { title: 'GÜNÜM', items: [{ id: 'overview', label: 'Genel bakış', Icon: IconHome }, { id: 'day', label: 'Plan ve kule', Icon: IconSun }, { id: 'program', label: 'Ders ve sınavlar', Icon: IconBook }, { id: 'tickets', label: 'Biletlerim', Icon: IconTicket }] },
+  { title: 'GÜNÜM', items: [{ id: 'overview', label: 'Genel bakış', Icon: IconHome }, { id: 'day', label: 'Günlük plan ve kule', Icon: IconSun }, { id: 'program', label: 'Ders ve sınavlar', Icon: IconBook }, { id: 'tickets', label: 'Biletlerim', Icon: IconTicket }] },
   { title: 'PARA', items: [{ id: 'finans', label: 'Finans', Icon: IconWallet }] },
   { title: 'GELEN KUTUSU', items: [{ id: 'messages', label: 'Mesajlar', Icon: IconMail }] },
   { title: 'ANALİZ', items: [{ id: 'charts', label: 'Grafikler', Icon: IconChart }, { id: 'tasks', label: 'Görevler', Icon: IconList }] },
@@ -260,7 +260,7 @@ const s = StyleSheet.create({
   brandName: { fontSize: 17, fontWeight: '800', color: dark.text },
   brandSub: { fontSize: 11, fontWeight: '500', color: dark.soft },
   menuSec: { fontSize: 10.5, fontWeight: '800', color: dark.faint, letterSpacing: 1.2, paddingHorizontal: 10, marginBottom: 2 },
-  menuItem: { flexDirection: 'row', alignItems: 'center', gap: 11, paddingVertical: 9, paddingHorizontal: 10, borderRadius: 13, borderWidth: 1, borderColor: 'transparent' },
+  menuItem: { minHeight: 42, flexDirection: 'row', alignItems: 'center', gap: 11, paddingVertical: 9, paddingHorizontal: 10, borderRadius: 13, borderWidth: 1, borderColor: 'transparent' },
   menuOn: { backgroundColor: dark.pill, borderColor: dark.pillLine },
   menuHover: { backgroundColor: dark.hover },
   menuText: { flex: 1, fontSize: 14, fontWeight: '600', color: dark.soft },
@@ -280,10 +280,10 @@ const s = StyleSheet.create({
   syncText: { fontSize: 12.5, fontWeight: '600', color: dark.soft },
   addBtn: { flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: dark.text, borderRadius: 13, paddingVertical: 9, paddingHorizontal: 14 },
   addText: { fontSize: 13, fontWeight: '800', color: colors.cta },
-  bar: { flexDirection: 'row', paddingVertical: 8, paddingHorizontal: 6, margin: 10, marginTop: 0, borderRadius: 24, backgroundColor: 'rgba(255,255,255,0.62)' },
+  bar: { flexDirection: 'row', paddingVertical: 8, paddingHorizontal: 6, margin: 10, marginTop: 0, borderRadius: 24, backgroundColor: 'rgba(255,255,255,0.91)' },
   tab: { flex: 1, alignItems: 'center', gap: 3 },
   tabPill: { width: 48, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   tabOn: { backgroundColor: colors.accent },
   tabDot: { position: 'absolute', top: 4, right: 10, width: 7, height: 7, borderRadius: 4, backgroundColor: '#EB6834' },
-  tabText: { fontSize: 10.5, fontWeight: '700', color: colors.textSoft },
+  tabText: { fontSize: 11, fontWeight: '700', color: colors.textSoft },
 });

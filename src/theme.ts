@@ -51,17 +51,17 @@ type Pal = {
 };
 const PALS: Record<TemaId, Pal> = {
   orman: {
-    ink: '#14231D', inkRgb: '31,77,59', accentRgb: '47,122,90', text: '#14231D', textSoft: '#5B6B64', accent: '#2F7A5A', accent2: '#245F47',
-    base: '#1A3B30', panel: 'transparent', card: 'rgba(255,255,255,0.91)', darkGlass: 'rgba(15,45,36,0.82)', shadow: '#06170F',
-    overlay: 'rgba(8,26,19,0.06)', overlayPale: 'rgba(8,26,19,0.06)',
+    ink: '#071911', inkRgb: '31,77,59', accentRgb: '47,122,90', text: '#071911', textSoft: '#162d25', accent: '#2F7A5A', accent2: '#245F47',
+    base: '#1A3B30', panel: 'transparent', card: 'rgba(255,255,255,0.38)', darkGlass: 'rgba(15,45,36,0.56)', shadow: '#06170F',
+    overlay: 'rgba(8,26,19,0.13)', overlayPale: 'rgba(8,26,19,0.13)',
     gradient: ['#4E9C78', '#2A6A4F'],
     heat: ['rgba(255,255,255,0.38)', 'rgba(170,214,190,0.60)', 'rgba(110,180,145,0.74)', 'rgba(60,140,104,0.84)', 'rgba(31,95,70,0.92)'],
     dark: { text: '#EEF5F1', soft: '#e0ece7', faint: '#b5cdc4', pill: 'rgba(86,170,128,0.42)', pillLine: 'rgba(170,235,200,0.38)', hover: 'rgba(255,255,255,0.08)', ok: '#7FD3A8', badge: '#BFEBD3' },
   },
   aksam: {
-    ink: '#24160E', inkRgb: '92,54,30', accentRgb: '194,106,61', text: '#24170F', textSoft: '#6E5A4C', accent: '#C26A3D', accent2: '#9A4F2B',
-    base: '#2A1C14', panel: 'transparent', card: 'rgba(255,250,246,0.91)', darkGlass: 'rgba(49,30,20,0.82)', shadow: '#140A05',
-    overlay: 'rgba(20,12,8,0.06)', overlayPale: 'rgba(20,12,8,0.06)',
+    ink: '#24160E', inkRgb: '92,54,30', accentRgb: '194,106,61', text: '#1b0e06', textSoft: '#382419', accent: '#C26A3D', accent2: '#9A4F2B',
+    base: '#2A1C14', panel: 'transparent', card: 'rgba(255,250,246,0.38)', darkGlass: 'rgba(49,30,20,0.56)', shadow: '#140A05',
+    overlay: 'rgba(20,12,8,0.13)', overlayPale: 'rgba(20,12,8,0.06)',
     gradient: ['#E0915F', '#B35E33'],
     heat: ['rgba(255,255,255,0.38)', 'rgba(236,196,170,0.62)', 'rgba(222,150,108,0.76)', 'rgba(194,106,61,0.86)', 'rgba(140,70,36,0.92)'],
     dark: { text: '#FBF1E9', soft: '#f5e7db', faint: '#dac5b8', pill: 'rgba(214,128,80,0.42)', pillLine: 'rgba(255,200,165,0.40)', hover: 'rgba(255,255,255,0.08)', ok: '#F2A979', badge: '#F6D2BB' },
@@ -98,7 +98,7 @@ export const colors = {
 };
 export const dark = P.dark;
 // Kart dışında, doğrudan arka plan resminin üstünde duran yazılar (sayfa başlıkları): açık renk + hafif gölge
-const bgShadow = { textShadowColor: 'rgba(0,0,0,0.45)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 8 } as const;
+const bgShadow = { textShadowColor: 'rgba(0,0,0,0.95)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 4 } as const;
 export const onBg = { color: '#FFFFFF', ...bgShadow } as const;
 export const onBgSoft = { color: 'rgba(255,255,255,0.86)', ...bgShadow } as const;
 export const OVERLAY = P.overlay;
@@ -115,17 +115,17 @@ export const LEGACY_COLORS: Record<string, string> = {
   '#72A8D6': '#2A78D6', '#E18A63': '#EB6834', '#78B79B': '#1BAF7A', '#B49BE0': '#6250D6', '#D887A5': '#E87BA4',
 };
 
-const blur = (px: number) => (Platform.OS === 'web' ? ({ backdropFilter: `blur(${px}px) saturate(140%)`, WebkitBackdropFilter: `blur(${px}px) saturate(140%)` } as object) : null);
+const blur = (px: number) => (Platform.OS === 'web' ? ({ backdropFilter: `blur(${px}px) saturate(108%)`, WebkitBackdropFilter: `blur(${px}px) saturate(108%)` } as object) : null);
 
 export const lift = {
   borderWidth: 1,
-  borderColor: 'rgba(255,255,255,0.58)',
+  borderColor: 'rgba(255,255,255,0.32)',
   shadowColor: P.shadow,
   shadowOpacity: 0.05,
   shadowRadius: 9,
   shadowOffset: { width: 0, height: 8 },
   elevation: 2,
-  ...blur(12),
+  ...blur(3),
 } as const;
 
 // Geniş ekran (masaüstü) düzeni
@@ -146,7 +146,7 @@ export const darkGlass = {
   shadowOpacity: 0.25,
   shadowRadius: 26,
   shadowOffset: { width: 0, height: 12 },
-  ...blur(14),
+  ...blur(4),
 } as const;
 export const MENU_ON = 'rgba(255,255,255,0.78)';
 // Web'de 2 sütunlu ızgara; başlık/özet satırları tüm genişliği kaplar (gridSpan)

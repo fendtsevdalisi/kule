@@ -212,7 +212,7 @@ export function OverviewScreen({ wide = false, onOpenDay, onOpenTickets, onOpenF
             const on = i === cur;
             const past = endMin(b) <= nowMin;
             return (
-              <View key={i} style={[s.pRow, past && { opacity: 0.42 }, on && { backgroundColor: 'rgba(255,255,255,0.7)', borderColor: c }]}>
+              <View key={i} style={[s.pRow, past && { opacity: 0.76 }, on && { backgroundColor: 'rgba(255,255,255,0.7)', borderColor: c }]}>
                 <Text style={s.pTime}>{b.s}</Text>
                 <View style={s.pRail}>
                   <View style={[s.pDot, { backgroundColor: c }, on && { transform: [{ scale: 1.35 }] }]} />
@@ -295,6 +295,7 @@ export function OverviewScreen({ wide = false, onOpenDay, onOpenTickets, onOpenF
 // Web ızgarası: içerik genişliğine göre sütun sayısı
 const grid = (cols: string) => ({ display: 'grid', gridTemplateColumns: cols, gap: 16, alignItems: 'start' }) as object;
 
+const readable = { textShadowColor: 'rgba(255,255,255,0.85)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 };
 const s = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 110 },
   pageWide: { padding: 28, gap: 18, paddingBottom: 60, width: '100%', maxWidth: 1320, alignSelf: 'center' },
@@ -304,7 +305,7 @@ const s = StyleSheet.create({
   datePill: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.6)', borderRadius: 10, paddingVertical: 4, paddingHorizontal: 9, borderWidth: 1, borderColor: 'rgba(255,255,255,0.7)' },
   datePillText: { fontSize: 12, fontWeight: '700', color: colors.accent2 },
   h1: { fontSize: 34, fontWeight: '800', color: colors.text, letterSpacing: -0.8 },
-  sub: { fontSize: 13, fontWeight: '500', color: colors.textSoft, marginTop: 2 },
+  sub: { ...readable, fontSize: 13, fontWeight: '700', color: colors.textSoft, marginTop: 2 },
   seg: { flexDirection: 'row', backgroundColor: 'rgba(255,255,255,0.5)', borderRadius: 14, padding: 4, borderWidth: 1, borderColor: 'rgba(255,255,255,0.6)' },
   segBtn: { paddingVertical: 7, paddingHorizontal: 13, borderRadius: 10 },
   segOn: { backgroundColor: colors.cta },
@@ -317,39 +318,39 @@ const s = StyleSheet.create({
   kpi: { backgroundColor: colors.card, borderRadius: 22, padding: 16, gap: 3 },
   kpiTop: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 4 },
   kpiDot: { width: 9, height: 9, borderRadius: 3 },
-  kpiLabel: { flex: 1, fontSize: 12.5, fontWeight: '700', color: colors.textSoft },
+  kpiLabel: { ...readable, flex: 1, fontSize: 12.5, fontWeight: '700', color: colors.textSoft },
   delta: { fontSize: 11, fontWeight: '800', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 7, overflow: 'hidden' },
   deltaGood: { color: '#1F7A55', backgroundColor: 'rgba(31,160,100,0.14)' },
   deltaBad: { color: '#B5413A', backgroundColor: 'rgba(214,72,60,0.12)' },
-  kpiVal: { fontSize: 24, fontWeight: '800', color: colors.text, letterSpacing: -0.6 },
-  kpiSub: { fontSize: 12.5, fontWeight: '500', color: colors.textSoft, marginBottom: 10 },
+  kpiVal: { ...readable, fontSize: 24, fontWeight: '800', color: colors.text, letterSpacing: -0.6 },
+  kpiSub: { ...readable, fontSize: 12.5, fontWeight: '700', color: colors.textSoft, marginBottom: 10 },
 
   card: { backgroundColor: colors.card, borderRadius: 16, padding: 18, gap: 12 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  cardTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
+  cardTitle: { ...readable, fontSize: 17, fontWeight: '800', color: colors.text },
   badge: { borderRadius: 9, paddingHorizontal: 8, paddingVertical: 3 },
   badgeText: { fontSize: 11, fontWeight: '800' },
   linkBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.surface, borderRadius: 11, paddingVertical: 6, paddingHorizontal: 10 },
   linkText: { fontSize: 12, fontWeight: '800', color: colors.accent2 },
 
-  gaugeVal: { fontSize: 34, fontWeight: '800', color: colors.text, letterSpacing: -1 },
+  gaugeVal: { ...readable, fontSize: 34, fontWeight: '800', color: colors.text, letterSpacing: -1 },
   miniStats: { flexDirection: 'row', alignSelf: 'stretch', gap: 8, marginTop: 6 },
-  ms: { flex: 1, backgroundColor: 'rgba(255,255,255,0.5)', borderRadius: 14, paddingVertical: 10, alignItems: 'center', gap: 2 },
-  msVal: { fontSize: 14, fontWeight: '800', color: colors.text },
-  msLbl: { fontSize: 11, fontWeight: '600', color: colors.textSoft },
+  ms: { flex: 1, backgroundColor: 'rgba(255,255,255,0.25)', borderRadius: 14, paddingVertical: 10, alignItems: 'center', gap: 2 },
+  msVal: { ...readable, fontSize: 14, fontWeight: '800', color: colors.text },
+  msLbl: { ...readable, fontSize: 11, fontWeight: '600', color: colors.textSoft },
 
   pRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6, paddingHorizontal: 8, borderRadius: 12, borderWidth: 1, borderColor: 'transparent' },
-  pTime: { width: 42, fontSize: 12.5, fontWeight: '700', color: colors.text },
+  pTime: { ...readable, width: 42, fontSize: 12.5, fontWeight: '700', color: colors.text },
   pRail: { width: 12, alignItems: 'center', alignSelf: 'stretch', justifyContent: 'center' },
   pDot: { width: 9, height: 9, borderRadius: 5, zIndex: 1 },
   pLine: { position: 'absolute', top: '50%', bottom: -14, width: 1.5, backgroundColor: tint(0.16) },
-  pName: { flex: 1, fontSize: 13.5, fontWeight: '700', color: colors.text },
+  pName: { ...readable, flex: 1, fontSize: 13.5, fontWeight: '700', color: colors.text },
   tag: { fontSize: 9.5, fontWeight: '900', color: '#fff', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
 
   track: { height: 6, borderRadius: 3, backgroundColor: tint(0.12), overflow: 'hidden', marginBottom: 2 },
   fill: { height: '100%', borderRadius: 3, backgroundColor: colors.accent },
   tRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 7, paddingHorizontal: 6, borderRadius: 12 },
   tCheck: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  tName: { flex: 1, fontSize: 14, fontWeight: '700', color: colors.text },
-  tVal: { fontSize: 12, fontWeight: '700', color: colors.textSoft },
+  tName: { ...readable, flex: 1, fontSize: 14, fontWeight: '700', color: colors.text },
+  tVal: { ...readable, fontSize: 12, fontWeight: '700', color: colors.textSoft },
 });

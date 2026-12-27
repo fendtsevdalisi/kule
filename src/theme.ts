@@ -20,7 +20,7 @@ export const TEMA: TemaKayit = (() => {
     const t = JSON.parse(ls()?.getItem(TEMA_KEY) || 'null');
     if (t && (t.id === 'orman' || t.id === 'aksam')) return t;
   } catch {}
-  return { id: 'orman', u: 0 };
+  return { id: 'orman', bg: 'gunluk', u: 0 };
 })();
 // Günlük doğa resmi (15.11): tema.bg === 'gunluk' ise her gün sıradaki resim (public/bg/gunluk/01..30.jpg, Wikimedia Commons seçkin fotoğrafları).
 export const GUNLUK = 'gunluk';
@@ -32,13 +32,14 @@ export const gunlukResim = (d = new Date()) => {
 };
 const temaBg = () => (TEMA.bg === GUNLUK ? gunlukResim() : TEMA.bg || null);
 // Kullanılacak arka plan: önce bu cihazda yüklenen, yoksa temanın resmi (ya da günün resmi), yoksa çizim
-export const BG_IMAGE: string | null = (() => {
+export const currentBackground = (): string | null => {
   try {
     return ls()?.getItem(BG_KEY) || temaBg();
   } catch {
     return temaBg();
   }
-})();
+};
+export const BG_IMAGE = currentBackground();
 
 // Arka plan varsayılan olarak net (bulanıklık yok); Ayarlar'dan değiştirilebilir
 export const DEFAULT_BLUR = 0;

@@ -1,19 +1,38 @@
+import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { BG_IMAGE, DEFAULT_BLUR, OVERLAY, OVERLAY_PALE, TEMA } from './theme';
+import { currentBackground, GUNLUK, DEFAULT_BLUR, OVERLAY, OVERLAY_PALE, TEMA } from './theme';
 
 // Zemin: yüklenmiş/seçilmiş resim varsa o, yoksa temanın çizimi (Orman: sisli dağlar, Akşam: sıcak ışıklı oda).
 // Web'de hafif bulanıklaştırılır; cam paneller arkasında manzara seçilsin ama yazıyı bastırmasın.
 export function Backdrop({ pale = false }: { pale?: boolean }) {
   const web = Platform.OS === 'web';
+  const [image, setImage] = useState(currentBackground);
+  useEffect(() => {
+    if (!web || TEMA.bg !== GUNLUK) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = () => {
+      clearTimeout(timer);
+      setImage(currentBackground());
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+      timer = setTimeout(refresh, Math.max(1000, midnight.getTime() - Date.now()));
+    };
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [web]);
   const px = TEMA.blur ?? DEFAULT_BLUR;
   const blurStyle = web && px > 0 ? ({ filter: `blur(${px}px)`, transform: [{ scale: 1.06 }] } as object) : null;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <View style={[StyleSheet.absoluteFill, blurStyle]}>
         {TEMA.id === 'aksam' ? <Room /> : <Mountains />}
-        {BG_IMAGE && web && (
-          <View style={[StyleSheet.absoluteFill, { backgroundImage: `url("${BG_IMAGE}")`, backgroundSize: 'cover', backgroundPosition: 'center' } as object]} />
+        {image && web && (
+          <View style={[StyleSheet.absoluteFill, { backgroundImage: `url("${image}")`, backgroundSize: 'cover', backgroundPosition: 'center' } as object]} />
 
         )}
       </View>
